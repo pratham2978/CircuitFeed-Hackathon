@@ -44,6 +44,8 @@
 
 ## Live End-to-End Demo (RFQ → PO)
 
+- **Pitch Video (with Indian English Voiceover, 88s — PS, Solution & Live Demo):** [`docs/assets/demo-pitch.mp4`](docs/assets/demo-pitch.mp4)
+
 ![Kavach Live RFQ to Purchase Order Walkthrough](docs/assets/demo.gif)
 
 *Recorded on the live deployment (`kavach-unorouter.netlify.app`): UnoRouter model routing test, AI RFQ drafting, supplier agent configuration (`gemma-4-12b:free`), quotation comparison, counter-offer negotiation, PO approval, and append-only audit trail.*
