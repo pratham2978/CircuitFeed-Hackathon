@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: kavach-unorouter-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: UNOROUTER_BASE_URL
+        value: https://api.unorouter.com/v1
+      - key: UNOROUTER_DEFAULT_MODEL
+        value: gemma-4-12b:free
+      - key: UNOROUTER_FREE_ONLY
+        value: "true"
+      - key: ENABLE_EMBEDDED_WORKERS
+        value: "true"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: API_KEY_HMAC_SECRET
+        generateValue: true
+      - key: UNOROUTER_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

@@ -1,0 +1,20 @@
+# Kavach V1 — Multi-Model Module Ownership & Review Controls
+# Mirrors docs/architecture.md §8 to prevent simultaneous conflicting edits.
+
+*                               @debuuuuuu
+
+# Integration, CI/CD, Deployment, Status & Verification
+/docs/                          @debuuuuuu
+/IMPLEMENTATION_STATUS.md       @debuuuuuu
+/.github/                       @debuuuuuu
+/docker-compose*.yml            @debuuuuuu
+/.env.example                   @debuuuuuu
+/.env.*.example                 @debuuuuuu
+/backend/tests/                 @debuuuuuu
+
+# Backend APIs, MCP Gateway & Database Migrations (Codex primary)
+/backend/app/                   @debuuuuuu
+/supabase/migrations/           @debuuuuuu
+
+# Frontend UI & Client Layer (Emergent primary; Auth/Session integrated by Antigravity)
+/frontend/                      @debuuuuuu

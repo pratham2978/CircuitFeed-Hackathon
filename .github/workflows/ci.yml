@@ -1,0 +1,99 @@
+name: Kavach CI
+
+on:
+  pull_request:
+    branches:
+      - integration/docker-dev
+      - main
+  push:
+    branches:
+      - integration/docker-dev
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-compose-and-secrets:
+    name: Compose & Env Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject tracked .env files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.(dev|local|staging|prod|production)$)'; then
+            echo "Secret environment file tracked in git!"
+            exit 1
+          fi
+      - name: Validate Compose configurations
+        run: |
+          docker compose config -q
+          docker compose -f docker-compose.staging.yml --env-file .env.staging.example config -q
+          docker compose -f docker-compose.prod.yml --env-file .env.example config -q
+
+  backend-unit-and-mcp:
+    name: Backend Unit & MCP Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install backend test dependencies
+        run: pip install -e ".[test]"
+      - name: Run pytest (doubles & official MCP client)
+        run: pytest tests -q -p no:cacheprovider
+
+  backend-postgres-supabase:
+    name: Backend Live Supabase PostgreSQL Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start local Supabase & apply migrations
+        run: supabase start --exclude studio,realtime,storage-api,imgproxy,edge-runtime,logflare,vector
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install backend test dependencies
+        working-directory: backend
+        run: pip install -e ".[test]"
+      - name: Run full pytest suite against migrated local Supabase
+        working-directory: backend
+        env:
+          KAVACH_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: pytest tests -q -p no:cacheprovider
+
+  frontend-checks-and-build:
+    name: Frontend Typecheck, Lint & Prod Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Run TypeScript check
+        run: yarn typecheck
+      - name: Run ESLint
+        run: yarn lint
+      - name: Run production Next.js build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api/v1
+          NEXT_PUBLIC_MCP_ENDPOINT: http://localhost:8000/mcp/
+          NEXT_PUBLIC_USE_MOCKS: false
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+        run: yarn build
