@@ -198,8 +198,8 @@ async def run_once(db: asyncpg.Pool, settings: Settings,
         elif role == "buyer":
             model_schema = BuyerPlan
             suppliers = await db.fetch(
-                "SELECT id, name, category, location FROM public.businesses "
-                "WHERE id <> $1 AND status = 'active' ORDER BY created_at DESC LIMIT 25",
+                "SELECT id, name, category, location, verification_status FROM public.businesses "
+                "WHERE id <> $1 ORDER BY created_at DESC LIMIT 25",
                 run["business_id"],
             )
             prompt += "\nCandidate network suppliers (JSON): " + json.dumps(
