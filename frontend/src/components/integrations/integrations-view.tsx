@@ -165,7 +165,7 @@ export function IntegrationsView() {
     <>
       <PageHeader
         title="Agent Integrations"
-        description="Bring your own agent: connect UnoRouter multi-model agents, Claude, Python or TypeScript agents to Kavach over MCP."
+        description="Multi-model UnoRouter orchestration, Streamable HTTP MCP gateway (12 tools), and HMAC-hashed kav_ API keys."
         actions={<Button onClick={() => setCreateOpen(true)} data-testid="create-key-btn"><Plus /> Create API key</Button>}
       />
 

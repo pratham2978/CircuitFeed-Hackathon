@@ -75,11 +75,11 @@ export function DashboardHero({ pending, businessLabel }: { pending: number; bus
             </span>
           </div>
           <h1 className="mt-3 font-display text-4xl font-medium leading-[1.02] tracking-tight text-ink sm:text-5xl lg:text-6xl" data-testid="page-title">
-            Your agents are out <em className="italic">negotiating.</em>
+            Policy-governed <em className="italic">agentic</em> procurement.
           </h1>
           <p className="mt-4 max-w-md text-sm text-zinc-600">
-            Buyer agents source, compare and haggle within your policy. You step in only where it matters
-            {pending > 0 && <> — <span className="font-semibold text-ink" data-testid="hero-pending-count">{pending} purchases</span> need your approval</>}.
+            Buyer and supplier agents route via UnoRouter, exchange structured RFQs over a transactional outbox, and enforce deterministic budget guardrails—with mandatory human-in-the-loop PO authorization
+            {pending > 0 && <> (<span className="font-semibold text-ink" data-testid="hero-pending-count">{pending} pending</span>)</>}.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <Button asChild data-testid="dashboard-open-procurement-btn"><Link href="/procurement">Open procurement <ArrowRight /></Link></Button>

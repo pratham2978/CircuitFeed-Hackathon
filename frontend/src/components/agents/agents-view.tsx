@@ -66,7 +66,7 @@ export function AgentsView() {
     <>
       <PageHeader
         title="Agent Registry"
-        description="Hosted and external MCP agents registered as discoverable business representatives."
+        description="Versioned hosted UnoRouter workers and external OAuth 2.1 MCP agents with tenant-scoped capabilities."
         actions={<Button onClick={() => setRegisterOpen(true)} data-testid="register-agent-btn"><Plus /> Register agent</Button>}
       />
 

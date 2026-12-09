@@ -194,8 +194,8 @@ export function AuthScreen({ initialView = "signin" }: { initialView?: AuthView 
           <KavachMark className="h-6 w-6 text-ink" />
         </span>
         <div>
-          <p className="font-display text-2xl font-medium tracking-tight text-ink">Kavach</p>
-          <p className="text-xs text-slate-500">Agentic Commerce Network</p>
+          <p className="font-display text-2xl font-medium tracking-tight text-ink">Kavach × UnoRouter</p>
+          <p className="text-xs text-slate-500">Policy-Governed Agentic Commerce Network</p>
         </div>
       </div>
 
@@ -204,8 +204,8 @@ export function AuthScreen({ initialView = "signin" }: { initialView?: AuthView 
           <>
             <CardHeader>
               <div>
-                <CardTitle className="font-display text-2xl font-medium text-ink">Welcome back</CardTitle>
-                <CardDescription>Sign in to manage your suppliers, agents, and approvals.</CardDescription>
+                <CardTitle className="font-display text-2xl font-medium text-ink">Sign in to workspace</CardTitle>
+                <CardDescription>Tenant-isolated B2B procurement, hosted UnoRouter agents, and audit trails.</CardDescription>
               </div>
             </CardHeader>
             <CardContent>
